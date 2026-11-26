@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+title: Issues
+description: Dana Okafor's plans for health care, transit, and parks in North Ridgeway.
+---
+
+<!-- Page banner -->
+<section class="page-banner">
+  <h1>Dana's Plans</h1>
+  <p>Practical solutions for a growing town.</p>
+</section>
+
+<!-- In page links to each issue -->
+<nav class="issue-nav" aria-label="Issues on this page">
+  <ul>
+    {%- for issue in issues %}
+    <li><a href="#{{ issue.id }}">{{ issue.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+
+<!-- One section per issue, built from _data/issues.json -->
+{%- for issue in issues %}
+<section class="issue" id="{{ issue.id }}" aria-labelledby="{{ issue.id }}-heading">
+  <div class="issue-inner">
+    <h2 id="{{ issue.id }}-heading">{{ issue.title }}</h2>
+    <p class="issue-summary">{{ issue.summary }}</p>
+
+    <h3>Dana's Plan</h3>
+    <ul class="plan-list">
+      {%- for plan in issue.plans %}
+      <li>{{ plan }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endfor %}
+
+<!-- Call to action -->
+<section class="cta">
+  <h2>Help Make It Happen</h2>
+  <p>These plans need neighbors behind them.</p>
+  <a href="/volunteer/" class="btn btn-primary">Volunteer</a>
+</section>
