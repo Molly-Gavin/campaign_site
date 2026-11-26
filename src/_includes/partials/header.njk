@@ -1,0 +1,18 @@
+{# Site header: logo and main navigation, built from _data/navigation.json #}
+<header class="site-header">
+  <a href="/" class="logo">Dana Okafor <span>for Mayor</span></a>
+
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      {%- for item in navigation %}
+      <li>
+        <a href="{{ item.url }}"
+          {%- if item.isButton %} class="btn btn-donate"{% endif %}
+          {%- if page.url == item.url %} aria-current="page"{% endif %}>
+          {{- item.text -}}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

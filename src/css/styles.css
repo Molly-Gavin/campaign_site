@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Dana Okafor for Mayor | Main Stylesheet
+   Mobile first: base styles target small screens; media queries add
+   layout for larger screens.
+   ========================================================================== */
+
+
+/* ========== Design Tokens ========== */
+:root {
+  /* Color */
+  --color-primary: #0b5d5b;
+  --color-primary-dark: #084543;
+  --color-accent: #f2a541;
+  --color-accent-dark: #d98e2b;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f5f0;
+  --color-border: #e4e7eb;
+
+  /* Typography */
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Layout */
+  --max-width: 72rem;
+  --radius: 6px;
+}
+
+
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--color-primary-dark);
+}
+
+/* clamp() scales headings with screen width between a min and max size */
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+h3 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 var(--space-sm);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Visible focus ring for keyboard users only (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+
+/* ========== Skip Link ========== */
+/* Positioned off screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  z-index: 100;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  color: #fff;
+}
+
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-donate {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.btn-donate:hover {
+  background-color: var(--color-accent-dark);
+  color: var(--color-text);
+}
+
+
+/* ========== Header & Navigation ========== */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.logo span {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* :not(.btn) keeps these rules from overriding the Donate button */
+.nav-links a:not(.btn) {
+  padding: 0.25rem 0;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-links a:not(.btn):hover,
+.nav-links a[aria-current="page"] {
+  border-bottom-color: var(--color-accent);
+}
+
+.nav-links .btn {
+  padding: 0.5rem 1rem;
+}
+
+
+/* ========== Hero ========== */
+.hero {
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-bg-alt);
+  text-align: center;
+}
+
+.hero-intro {
+  max-width: 40rem;
+  margin: 0 auto var(--space-md);
+  font-size: 1.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+
+/* ========== Content Sections ========== */
+.priorities,
+.signup {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.card {
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.text-link {
+  font-weight: 700;
+}
+
+
+/* ========== Signup Form ========== */
+.signup {
+  text-align: center;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 28rem;
+  margin: var(--space-md) auto 0;
+  text-align: left;
+}
+
+.signup-form label {
+  font-weight: 600;
+}
+
+.signup-form input {
+  padding: 0.75rem;
+  border: 2px solid var(--color-text-muted);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+
+/* ========== Site Footer ========== */
+.site-footer {
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin-bottom: var(--space-xs);
+}
+
+.disclaimer {
+  font-weight: 700;
+}
+
+/* ========== Page Banner (interior pages) ========== */
+.page-banner {
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-primary);
+  color: #fff;
+  text-align: center;
+}
+
+.page-banner h1 {
+  margin-bottom: var(--space-xs);
+  color: #fff;
+}
+
+.page-banner p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+
+/* ========== About Page ========== */
+.bio,
+.facts,
+.cta {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.bio {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.bio-photo {
+  margin: 0;
+}
+
+/* Temporary stand in until a real photo is added */
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+}
+
+.quote-block {
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-bg-alt);
+}
+
+.quote-block blockquote {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding-left: var(--space-md);
+  border-left: 6px solid var(--color-accent);
+}
+
+.quote-block blockquote p {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--color-primary-dark);
+}
+
+.quote-block blockquote footer {
+  font-weight: 700;
+}
+
+/* Prefix the speaker's name with a dash without adding it to the HTML */
+.quote-block blockquote footer::before {
+  content: "\2014\00a0";
+}
+
+.facts-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts-list li {
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius);
+}
+
+.facts-list strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.cta {
+  text-align: center;
+}
+
+/* ========== Larger Screens (768px and up) ========== */
+@media (min-width: 48rem) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

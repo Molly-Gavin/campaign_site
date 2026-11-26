@@ -1,0 +1,10 @@
+[
+  { "text": "Home", "url": "/" },
+  { "text": "About", "url": "/about/" },
+  { "text": "Issues", "url": "/issues/" },
+  { "text": "News", "url": "/news/" },
+  { "text": "Events", "url": "/events/" },
+  { "text": "Volunteer", "url": "/volunteer/" },
+  { "text": "Contact", "url": "/contact/" },
+  { "text": "Donate", "url": "/donate/", "isButton": true }
+]
