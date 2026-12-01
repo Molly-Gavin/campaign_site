@@ -5,10 +5,19 @@
   <nav aria-label="Main">
     <ul class="nav-links">
       {%- for item in navigation %}
+
+      {#- Exact match: this link is the current page #}
+      {%- set isCurrentPage = page.url == item.url %}
+
+      {#- Section match: the current page sits under this link (e.g. a news post).
+          Home ("/") is excluded because every address starts with "/". #}
+      {%- set isInSection = item.url != "/" and page.url.startsWith(item.url) %}
+
       <li>
         <a href="{{ item.url }}"
-          {%- if item.isButton %} class="btn btn-donate"{% endif %}
-          {%- if page.url == item.url %} aria-current="page"{% endif %}>
+          {%- if item.isButton %} class="btn btn-donate"
+          {%- elif isInSection %} class="is-active"{% endif %}
+          {%- if isCurrentPage %} aria-current="page"{% endif %}>
           {{- item.text -}}
         </a>
       </li>

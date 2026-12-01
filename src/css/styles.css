@@ -200,7 +200,8 @@ a:hover {
 }
 
 .nav-links a:not(.btn):hover,
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current="page"],
+.nav-links a.is-active {
   border-bottom-color: var(--color-accent);
 }
 
