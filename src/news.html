@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: News
+description: The latest updates from the Dana Okafor for Mayor campaign.
+---
+
+<!-- Page banner -->
+<section class="page-banner">
+  <h1>Campaign News</h1>
+  <p>The latest from the trail.</p>
+</section>
+
+<!-- Post list: built from every file tagged "news", newest first -->
+<section class="news-list" aria-label="News articles">
+  {%- for post in collections.news | reverse %}
+  <article class="news-card">
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <p>{{ post.data.description }}</p>
+  </article>
+  {%- endfor %}
+</section>

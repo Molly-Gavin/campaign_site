@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+---
+{# Post layout: wraps a single news article inside the base layout #}
+<article class="post">
+  <header class="post-header">
+    <p class="post-label">Campaign News</p>
+    <h1>{{ title }}</h1>
+    <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+  </header>
+
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+
+  <a href="/news/" class="text-link">&larr; Back to all news</a>
+</article>
