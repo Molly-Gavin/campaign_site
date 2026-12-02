@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Campaign Kickoff Rally",
+    "type": "Rally",
+    "date": "2026-10-03",
+    "startTime": "11:00 a.m.",
+    "endTime": "1:00 p.m.",
+    "location": "Ridgeline Park Pavilion",
+    "address": "200 Ridgeline Road, North Ridgeway",
+    "description": "Dana's first public event after launching the campaign, with food trucks and live music."
+  },
+  {
+    "title": "Transit Town Hall",
+    "type": "Town Hall",
+    "date": "2026-11-10",
+    "startTime": "6:30 p.m.",
+    "endTime": "8:00 p.m.",
+    "location": "North Ridgeway Public Library",
+    "address": "45 Main Street, North Ridgeway",
+    "description": "An open conversation about bus routes, evening service, and stop accessibility.",
+    "recap": "/news/transit-town-hall/"
+  },
+  {
+    "title": "Neighborhood Canvass: East Side",
+    "type": "Volunteer",
+    "date": "2026-11-21",
+    "startTime": "10:00 a.m.",
+    "endTime": "2:00 p.m.",
+    "location": "East Side Community Center",
+    "address": "12 Birch Lane, North Ridgeway",
+    "description": "Volunteers knocked on doors to talk with east side families about health care access."
+  },
+  {
+    "title": "Coffee with Dana",
+    "type": "Meet and Greet",
+    "date": "2026-12-05",
+    "startTime": "9:00 a.m.",
+    "endTime": "10:30 a.m.",
+    "location": "Summit Street Café",
+    "address": "88 Summit Street, North Ridgeway",
+    "description": "Stop by for coffee and an informal conversation about what matters to you.",
+    "accessibility": "Wheelchair accessible. Live captioning available on request."
+  },
+  {
+    "title": "Health Care Town Hall",
+    "type": "Town Hall",
+    "date": "2026-12-12",
+    "startTime": "6:30 p.m.",
+    "endTime": "8:00 p.m.",
+    "location": "Ridgeway Regional Hospital Auditorium",
+    "address": "1 Hospital Drive, North Ridgeway",
+    "description": "Dana shares her plan for an east side walk in clinic and takes questions from residents.",
+    "accessibility": "Wheelchair accessible. Live captioning and an ASL interpreter provided."
+  },
+  {
+    "title": "Trail Cleanup Day",
+    "type": "Volunteer",
+    "date": "2026-12-19",
+    "startTime": "10:00 a.m.",
+    "endTime": "12:00 p.m.",
+    "location": "Ridgeline Trail North Entrance",
+    "address": "Ridgeline Road and Pine Street, North Ridgeway",
+    "description": "Join Dana and neighbors to clear litter and fallen branches along the Ridgeline Trail."
+  }
+]

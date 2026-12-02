@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+title: Events
+description: Upcoming events with Dana Okafor, candidate for Mayor of North Ridgeway.
+---
+
+<!-- Page banner -->
+<section class="page-banner">
+  <h1>Events</h1>
+  <p>Meet Dana in your neighborhood.</p>
+</section>
+
+<!-- Upcoming events: today or later, soonest first -->
+<section class="events" aria-labelledby="upcoming-heading">
+  <h2 id="upcoming-heading">Upcoming Events</h2>
+
+  <div class="event-list">
+    {%- for event in events | upcoming %}
+    <article class="event-card">
+      <p class="event-type">{{ event.type }}</p>
+      <h3>{{ event.title }}</h3>
+
+      <!-- Description list pairs each label with its value -->
+      <dl class="event-details">
+        <dt>Date</dt>
+        <dd><time datetime="{{ event.date }}">{{ event.date | eventDate }}</time></dd>
+        <dt>Time</dt>
+        <dd>{{ event.startTime }} to {{ event.endTime }}</dd>
+        <dt>Location</dt>
+        <dd>{{ event.location }}<br>{{ event.address }}</dd>
+      </dl>
+
+      <p>{{ event.description }}</p>
+
+      {#- Only shown when the event has accessibility information #}
+      {%- if event.accessibility %}
+      <p class="event-access"><strong>Accessibility:</strong> {{ event.accessibility }}</p>
+      {%- endif %}
+    </article>
+    {%- else %}
+    {#- Shown when the upcoming list is empty #}
+    <p>No upcoming events are scheduled right now. Check back soon.</p>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- Past events: before today, most recent first -->
+<section class="events events-past" aria-labelledby="past-heading">
+  <h2 id="past-heading">Past Events</h2>
+
+  <ul class="past-list">
+    {%- for event in events | past %}
+    <li>
+      <time datetime="{{ event.date }}">{{ event.date | readableDate }}</time>
+      <span class="past-title">{{ event.title }}</span>
+      {%- if event.recap %}
+      <a href="{{ event.recap }}">Read the recap</a>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<!-- Call to action -->
+<section class="cta">
+  <h2>Want Dana in Your Neighborhood?</h2>
+  <p>Invite Dana to your block party, community group, or business.</p>
+  <a href="/contact/" class="btn btn-primary">Contact the Campaign</a>
+</section>

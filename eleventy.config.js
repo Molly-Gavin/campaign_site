@@ -2,11 +2,13 @@
 // Docs: https://www.11ty.dev/docs/config/
 
 export default function (eleventyConfig) {
-  // Copy static assets to the output folder unchanged
+  // ---------- Static assets ----------
+  // Copy these folders to the output unchanged
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images");
 
+  // ---------- Date filters ----------
   // Display format: "October 14, 2026"
   // timeZone UTC prevents dates from shifting back a day in US time zones
   eleventyConfig.addFilter("readableDate", (date) =>
@@ -23,6 +25,38 @@ export default function (eleventyConfig) {
     new Date(date).toISOString().slice(0, 10)
   );
 
+  // Event display format: "Saturday, December 5, 2026"
+  eleventyConfig.addFilter("eventDate", (date) =>
+    new Date(date).toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    })
+  );
+
+  // ---------- Event filters ----------
+  // Today's date as "YYYY-MM-DD" in local time.
+  // The en-CA locale formats dates this way, which makes string comparison work.
+  const today = () => new Date().toLocaleDateString("en-CA");
+
+  // Events today or later, soonest first
+  eleventyConfig.addFilter("upcoming", (events) =>
+    events
+      .filter((event) => event.date >= today())
+      .sort((a, b) => a.date.localeCompare(b.date))
+  );
+
+  // Events before today, most recent first
+  eleventyConfig.addFilter("past", (events) =>
+    events
+      .filter((event) => event.date < today())
+      .sort((a, b) => b.date.localeCompare(a.date))
+  );
+
+  // ---------- Settings ----------
+  // Must stay last: nothing after a return statement runs
   return {
     dir: {
       input: "src",
