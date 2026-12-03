@@ -1,67 +1,50 @@
 # Builds the site with Eleventy and publishes it to GitHub Pages.
-# Docs: https://docs.github.com/en/pages
 
 name: Deploy to GitHub Pages
 
-# When to run
 on:
   # Every push to the main branch
   push:
     branches: [main]
-
-  # Every morning at 9:00 UTC (4 or 5 a.m. in Vermont), so events
-  # move from Upcoming to Past without a manual update
+  # Every morning at 9:00 UTC, so events move from Upcoming to Past
   schedule:
     - cron: "0 9 * * *"
-
-  # Adds a "Run workflow" button on GitHub for manual runs
+  # Adds a "Run workflow" button on GitHub
   workflow_dispatch:
 
-# Minimum permissions needed to publish to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# If a new run starts, cancel any run still in progress
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  # Job 1: build the site
   build:
     runs-on: ubuntu-latest
-
-    # Use Vermont's time zone so "today" matches the campaign's calendar
     env:
       TZ: America/New_York
-
     steps:
-      # Download the repository's files
       - uses: actions/checkout@v4
-
-      # Install Node.js
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
-      # Install the exact versions listed in package-lock.json
       - run: npm ci
-
-      # Build with the repository name as the path prefix
       - run: npm run build -- --pathprefix=/campaign_site/
-
-      # Package the _site folder for GitHub Pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
-  # Job 2: publish the package (runs only after build succeeds)
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
