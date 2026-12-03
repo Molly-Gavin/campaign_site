@@ -21,6 +21,7 @@
   --color-error-bg: #fef3f2;
   --color-error-text: #7a1a12;
   --color-success-bg: #e8f3f2;
+  --color-notice-bg: #fdf4e3;
 
   /* Typography */
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -215,6 +216,77 @@ a:hover {
 }
 
 
+/* ========== Mobile Navigation ========== */
+/* The toggle button is hidden unless nav.js has run */
+.nav-toggle {
+  display: none;
+}
+
+.has-nav-toggle .nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Three line icon drawn with CSS: one line plus two shadows */
+.nav-toggle-icon {
+  width: 1.25rem;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+}
+
+/* Small screens with the toggle working: logo left, button right */
+.has-nav-toggle .site-header {
+  position: relative;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+/* Menu hidden until the button is pressed */
+.has-nav-toggle .nav-links {
+  display: none;
+}
+
+/* Open menu: a full width panel below the header.
+   The + selector finds the list right after an expanded button. */
+.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Each link fills the row: bigger tap targets on phones */
+.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links a {
+  display: block;
+  padding: 0.75rem 0;
+}
+
+.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links .btn {
+  margin-top: var(--space-xs);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+
 /* ========== Hero (home page) ========== */
 .hero {
   padding: var(--space-xl) var(--space-md);
@@ -263,6 +335,55 @@ a:hover {
 }
 
 
+/* ========== Home Page Updates ========== */
+/* Full width light band; content centered inside */
+.home-updates {
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-bg-alt);
+}
+
+.home-updates-inner {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* White cards on the light band */
+.update-panel {
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.update-panel .event-card {
+  margin-bottom: var(--space-sm);
+}
+
+.update-list {
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+/* Date above the headline, with a divider between posts */
+.update-list li {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.update-list time {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.update-list a {
+  font-weight: 600;
+}
+
+
 /* ========== Signup Form (home page) ========== */
 .signup {
   text-align: center;
@@ -282,10 +403,16 @@ a:hover {
 }
 
 .signup-form input {
+  width: 100%;
   padding: 0.75rem;
   border: 2px solid var(--color-text-muted);
   border-radius: var(--radius);
   font: inherit;
+}
+
+/* Red border when the validation script marks the email invalid */
+.signup-form [aria-invalid="true"] {
+  border-color: var(--color-error);
 }
 
 
@@ -674,6 +801,7 @@ a:hover {
 .form input[type="text"],
 .form input[type="email"],
 .form input[type="tel"],
+.form input[type="number"],
 .form textarea,
 .form select {
   width: 100%;
@@ -810,7 +938,7 @@ a:hover {
   padding: var(--space-sm) var(--space-md);
   border-left: 6px solid var(--color-accent);
   border-radius: var(--radius);
-  background-color: #fdf4e3;
+  background-color: var(--color-notice-bg);
 }
 
 /* Amount buttons: three per row */
@@ -863,15 +991,6 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Number field for a custom amount, styled like the other inputs */
-.form input[type="number"] {
-  width: 100%;
-  padding: 0.75rem;
-  border: 2px solid var(--color-text-muted);
-  border-radius: var(--radius);
-  font: inherit;
-}
-
 /* Live total box */
 .donation-total {
   margin: 0;
@@ -890,75 +1009,6 @@ a:hover {
   color: var(--color-text-muted);
 }
 
-/* ========== Mobile Navigation ========== */
-/* The toggle button is hidden unless nav.js has run */
-.nav-toggle {
-  display: none;
-}
-
-.has-nav-toggle .nav-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius);
-  background-color: var(--color-bg);
-  font: inherit;
-  font-weight: 700;
-  color: var(--color-primary);
-  cursor: pointer;
-}
-
-/* Three line icon drawn with CSS: one line plus two shadows */
-.nav-toggle-icon {
-  width: 1.25rem;
-  height: 2px;
-  background-color: currentColor;
-  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
-}
-
-/* Small screens with the toggle working: logo left, button right */
-.has-nav-toggle .site-header {
-  position: relative;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-/* Menu hidden until the button is pressed */
-.has-nav-toggle .nav-links {
-  display: none;
-}
-
-/* Open menu: a full width panel below the header.
-   The + selector finds the list right after an expanded button. */
-.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
-}
-
-/* Each link fills the row: bigger tap targets on phones */
-.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links a {
-  display: block;
-  padding: 0.75rem 0;
-}
-
-.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links .btn {
-  margin-top: var(--space-xs);
-  padding: 0.75rem 1rem;
-  text-align: center;
-}
 
 /* ========== Larger Screens (768px and up) ========== */
 @media (min-width: 48rem) {
@@ -967,8 +1017,22 @@ a:hover {
     justify-content: space-between;
   }
 
+  /* No toggle on larger screens: full menu always visible */
+  .has-nav-toggle .nav-toggle {
+    display: none;
+  }
+
+  .has-nav-toggle .nav-links {
+    display: flex;
+  }
+
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Next Event and Latest News side by side */
+  .home-updates-inner {
+    grid-template-columns: 1fr 1fr;
   }
 
   .bio {
@@ -991,13 +1055,5 @@ a:hover {
 
   .contact-layout {
     grid-template-columns: 2fr 1fr;
-  }
-    /* Larger screens: no toggle, full menu always visible */
-  .has-nav-toggle .nav-toggle {
-    display: none;
-  }
-
-  .has-nav-toggle .nav-links {
-    display: flex;
   }
 }

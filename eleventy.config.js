@@ -55,6 +55,11 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date.localeCompare(a.date))
   );
 
+  // ---------- List filters ----------
+  // Keep only the first n items: collections.news | limit(3)
+  // slice copies the items, so the original list is unchanged
+  eleventyConfig.addFilter("limit", (items, n) => items.slice(0, n));
+
   // ---------- Settings ----------
   // Must stay last: nothing after a return statement runs
   return {

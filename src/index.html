@@ -41,15 +41,59 @@ description: Dana Okafor for Mayor of North Ridgeway. Care for Our Community.
   <a href="/issues/" class="text-link">Read more about Dana's plans</a>
 </section>
 
+<!-- Campaign updates: built automatically from events.json and the news collection -->
+<div class="home-updates">
+  <div class="home-updates-inner">
+
+    <!-- Next event: the soonest upcoming event, or a fallback message -->
+    <section class="update-panel" aria-labelledby="next-event-heading">
+      <h2 id="next-event-heading">Next Event</h2>
+
+      {#- events | upcoming sorts soonest first; first takes the top one #}
+      {%- set nextEvent = events | upcoming | first %}
+
+      {%- if nextEvent %}
+      <article class="event-card">
+        <p class="event-type">{{ nextEvent.type }}</p>
+        <h3>{{ nextEvent.title }}</h3>
+        <dl class="event-details">
+          <dt>Date</dt>
+          <dd><time datetime="{{ nextEvent.date }}">{{ nextEvent.date | eventDate }}</time></dd>
+          <dt>Time</dt>
+          <dd>{{ nextEvent.startTime }} to {{ nextEvent.endTime }}</dd>
+          <dt>Location</dt>
+          <dd>{{ nextEvent.location }}</dd>
+        </dl>
+      </article>
+      {%- else %}
+      <p>No upcoming events are scheduled right now. Check back soon.</p>
+      {%- endif %}
+
+      <a href="/events/" class="text-link">See all events</a>
+    </section>
+
+    <!-- Latest news: the three newest posts -->
+    <section class="update-panel" aria-labelledby="latest-news-heading">
+      <h2 id="latest-news-heading">Latest News</h2>
+
+      {#- reverse puts the newest first; limit(3) keeps three #}
+      <ul class="update-list">
+        {%- for post in collections.news | reverse | limit(3) %}
+        <li>
+          <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+          <a href="{{ post.url }}">{{ post.data.title }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+
+      <a href="/news/" class="text-link">Read all news</a>
+    </section>
+
+  </div>
+</div>
+
 <!-- Email signup -->
-<!-- TODO: Connect form to a submission handler (planned for the JavaScript phase) -->
+<!-- TODO: Connect form to a form service when the site is deployed -->
 <section class="signup" aria-labelledby="signup-heading">
   <h2 id="signup-heading">Stay in the Loop</h2>
   <p>Get campaign news and event updates.</p>
-
-  <form class="signup-form">
-    <label for="signup-email">Email address</label>
-    <input type="email" id="signup-email" name="email" autocomplete="email" required>
-    <button type="submit" class="btn btn-primary">Sign Up</button>
-  </form>
-</section>
