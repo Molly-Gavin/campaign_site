@@ -1,7 +1,7 @@
 /* ==========================================================================
    Dana Okafor for Mayor | Main Stylesheet
-   Mobile first: base styles target small screens; media queries add
-   layout for larger screens.
+   Mobile first: base styles target small screens; the media query at the
+   bottom adds layout for larger screens.
    ========================================================================== */
 
 
@@ -17,6 +17,10 @@
   --color-bg: #ffffff;
   --color-bg-alt: #f7f5f0;
   --color-border: #e4e7eb;
+  --color-error: #b42318;
+  --color-error-bg: #fef3f2;
+  --color-error-text: #7a1a12;
+  --color-success-bg: #e8f3f2;
 
   /* Typography */
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -199,6 +203,7 @@ a:hover {
   text-decoration: none;
 }
 
+/* Gold underline: on hover, on the current page, and anywhere in its section */
 .nav-links a:not(.btn):hover,
 .nav-links a[aria-current="page"],
 .nav-links a.is-active {
@@ -210,7 +215,7 @@ a:hover {
 }
 
 
-/* ========== Hero ========== */
+/* ========== Hero (home page) ========== */
 .hero {
   padding: var(--space-xl) var(--space-md);
   background-color: var(--color-bg-alt);
@@ -231,7 +236,7 @@ a:hover {
 }
 
 
-/* ========== Content Sections ========== */
+/* ========== Content Sections (home page) ========== */
 .priorities,
 .signup {
   max-width: var(--max-width);
@@ -258,7 +263,7 @@ a:hover {
 }
 
 
-/* ========== Signup Form ========== */
+/* ========== Signup Form (home page) ========== */
 .signup {
   text-align: center;
 }
@@ -301,6 +306,7 @@ a:hover {
   font-weight: 700;
 }
 
+
 /* ========== Page Banner (interior pages) ========== */
 .page-banner {
   padding: var(--space-lg) var(--space-md);
@@ -320,10 +326,18 @@ a:hover {
 }
 
 
+/* ========== Call to Action (shared) ========== */
+.cta {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+}
+
+
 /* ========== About Page ========== */
 .bio,
-.facts,
-.cta {
+.facts {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: var(--space-xl) var(--space-md);
@@ -400,9 +414,61 @@ a:hover {
   color: var(--color-primary);
 }
 
-.cta {
-  text-align: center;
+
+/* ========== Issues Page ========== */
+.issue-nav {
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
 }
+
+.issue-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue-nav a {
+  font-weight: 600;
+}
+
+.issue {
+  padding: var(--space-xl) var(--space-md);
+  /* Keeps headings from hiding at the top edge after an in page jump */
+  scroll-margin-top: var(--space-md);
+}
+
+/* Alternate background on every other issue for visual separation */
+.issue:nth-of-type(even) {
+  background-color: var(--color-bg-alt);
+}
+
+.issue-inner {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.issue-summary {
+  font-size: 1.25rem;
+}
+
+.plan-list {
+  padding-left: var(--space-md);
+}
+
+.plan-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Gold bullets to match the accent color */
+.plan-list li::marker {
+  color: var(--color-accent-dark);
+}
+
 
 /* ========== News List ========== */
 .news-list {
@@ -458,6 +524,7 @@ a:hover {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* Small uppercase label above the headline */
 .post-label {
   margin-bottom: var(--space-xs);
   font-size: 0.95rem;
@@ -484,6 +551,96 @@ a:hover {
 .post-body ol {
   padding-left: var(--space-md);
 }
+
+
+/* ========== Events Page ========== */
+.events {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.event-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.event-card {
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+/* Small uppercase label above the event title */
+.event-type {
+  margin-bottom: var(--space-xs);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Label and value side by side: labels in a narrow first column */
+.event-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-xs) var(--space-sm);
+  margin: 0 0 var(--space-sm);
+}
+
+.event-details dt {
+  font-weight: 700;
+}
+
+.event-details dd {
+  margin: 0;
+}
+
+.event-access {
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+/* Past events: full width light background */
+.events-past {
+  max-width: none;
+  background-color: var(--color-bg-alt);
+}
+
+.events-past h2,
+.past-list {
+  max-width: var(--max-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.past-list {
+  padding: 0;
+  list-style: none;
+}
+
+.past-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.past-list time {
+  min-width: 12rem;
+  color: var(--color-text-muted);
+}
+
+.past-title {
+  font-weight: 600;
+}
+
 
 /* ========== Forms (shared) ========== */
 .form-section {
@@ -584,16 +741,99 @@ a:hover {
   justify-self: start;
 }
 
+
+/* ========== Form Validation ========== */
+/* Error text: dark red passes WCAG AA contrast on white (about 6.5:1) */
+.form-error {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* Empty error elements take up no space */
+.form-error:empty {
+  display: none;
+}
+
+/* Red border on invalid fields. Color is never the only signal:
+   the text message appears too. */
+.form [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Summary and success box at the top of the form */
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  padding: var(--space-sm) var(--space-md);
+  border-left: 6px solid;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.form-status--error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.form-status--success {
+  border-color: var(--color-primary);
+  background-color: var(--color-success-bg);
+  color: var(--color-primary-dark);
+}
+
+
+/* ========== Contact Page ========== */
+.contact-layout {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.contact-info {
+  align-self: start;
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius);
+}
+
+
 /* ========== Larger Screens (768px and up) ========== */
 @media (min-width: 48rem) {
   .site-header {
     flex-direction: row;
     justify-content: space-between;
   }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bio {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
+  .facts-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Fit as many event cards per row as will be at least 20rem wide */
+  .event-list {
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  }
+
   .form-row {
     grid-template-columns: 1fr 1fr;
   }
-  .card-grid {
-    grid-template-columns: repeat(3, 1fr);
+
+  .contact-layout {
+    grid-template-columns: 2fr 1fr;
   }
 }
