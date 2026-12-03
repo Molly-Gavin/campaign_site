@@ -804,6 +804,92 @@ a:hover {
 }
 
 
+/* ========== Donate Page ========== */
+.demo-notice {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 6px solid var(--color-accent);
+  border-radius: var(--radius);
+  background-color: #fdf4e3;
+}
+
+/* Amount buttons: three per row */
+.amount-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.amount-option {
+  position: relative;
+}
+
+/* Hide the radio circle visually but keep it for keyboards and screen readers.
+   (display: none would remove it from both.) */
+.amount-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The label becomes the visible button */
+.amount-option label {
+  display: block;
+  padding: 0.75rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.amount-option label:hover {
+  background-color: var(--color-success-bg);
+}
+
+/* Selected amount: filled teal */
+.amount-option input:checked + label {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Keyboard focus moves to the hidden radio, so show the ring on its label */
+.amount-option input:focus-visible + label {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Number field for a custom amount, styled like the other inputs */
+.form input[type="number"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--color-text-muted);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+/* Live total box */
+.donation-total {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-primary-dark);
+}
+
+/* Legal note under the form */
+.fine-print {
+  margin-top: var(--space-lg);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
 /* ========== Larger Screens (768px and up) ========== */
 @media (min-width: 48rem) {
   .site-header {
