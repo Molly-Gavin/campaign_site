@@ -7,8 +7,14 @@
   <meta name="description" content="{{ description }}">
   <title>{{ title }} | Dana Okafor for Mayor</title>
   <link rel="stylesheet" href="/css/styles.css">
-  <!-- defer: download now, run after the page is built -->
+
+  <!-- Shared script: validates any form marked data-validate -->
   <script src="/js/form-validation.js" defer></script>
+
+  {#- Page specific scripts, listed in a page's front matter as "scripts" #}
+  {%- for script in scripts %}
+  <script src="{{ script }}" defer></script>
+  {%- endfor %}
 </head>
 <body>
 
