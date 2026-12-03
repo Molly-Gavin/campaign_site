@@ -1,7 +1,14 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
 // Eleventy configuration
 // Docs: https://www.11ty.dev/docs/config/
 
 export default function (eleventyConfig) {
+  // ---------- Plugins ----------
+  // Adds the path prefix (like /campaign_site/) to every link and file path
+  // when the site is built for GitHub Pages. Locally there is no prefix,
+  // so nothing changes.
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+  
   // ---------- Static assets ----------
   // Copy these folders to the output unchanged
   eleventyConfig.addPassthroughCopy("src/css");
