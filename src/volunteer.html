@@ -1,0 +1,108 @@
+---
+layout: layouts/base.njk
+title: Volunteer
+description: Join Dana Okafor's campaign for Mayor of North Ridgeway as a volunteer.
+---
+
+<!-- Page banner -->
+<section class="page-banner">
+  <h1>Volunteer</h1>
+  <p>Every hour helps. Find the role that fits you.</p>
+</section>
+
+<!-- Volunteer signup form -->
+<!-- TODO: Connect to a form service when the site is deployed -->
+<section class="form-section" aria-labelledby="volunteer-heading">
+  <h2 id="volunteer-heading">Sign Up to Help</h2>
+  <p>Fields marked <span class="required-note">(required)</span> must be filled in.</p>
+
+  <form class="form" id="volunteer-form" method="post">
+
+    <!-- Name fields side by side on wider screens -->
+    <div class="form-row">
+      <div class="form-field">
+        <label for="vol-first">First name <span class="required-note">(required)</span></label>
+        <input type="text" id="vol-first" name="firstName" autocomplete="given-name" required>
+      </div>
+      <div class="form-field">
+        <label for="vol-last">Last name <span class="required-note">(required)</span></label>
+        <input type="text" id="vol-last" name="lastName" autocomplete="family-name" required>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="vol-email">Email <span class="required-note">(required)</span></label>
+      <input type="email" id="vol-email" name="email" autocomplete="email" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="vol-phone">Phone</label>
+        <input type="tel" id="vol-phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="form-field">
+        <label for="vol-zip">ZIP code <span class="required-note">(required)</span></label>
+        <!-- Hint text is connected to the input with aria-describedby -->
+        <input type="text" id="vol-zip" name="zip" autocomplete="postal-code"
+               inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
+               aria-describedby="vol-zip-hint" required>
+        <p class="form-hint" id="vol-zip-hint">5 digits, for example 05401</p>
+      </div>
+    </div>
+
+    <!-- Checkboxes: a fieldset groups them, and the legend names the group -->
+    <fieldset class="form-group">
+      <legend>How would you like to help?</legend>
+      <div class="choice">
+        <input type="checkbox" id="help-doors" name="interests" value="door-knocking">
+        <label for="help-doors">Knocking on doors</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="help-postcards" name="interests" value="postcards">
+        <label for="help-postcards">Writing postcards</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="help-events" name="interests" value="events">
+        <label for="help-events">Setting up events</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="help-sign" name="interests" value="yard-sign">
+        <label for="help-sign">Hosting a yard sign</label>
+      </div>
+      <div class="choice">
+        <input type="checkbox" id="help-data" name="interests" value="data-entry">
+        <label for="help-data">Data entry from home</label>
+      </div>
+    </fieldset>
+
+    <!-- Radio buttons: same name means only one can be chosen -->
+    <fieldset class="form-group">
+      <legend>When are you usually available?</legend>
+      <div class="choice">
+        <input type="radio" id="avail-weekdays" name="availability" value="weekdays">
+        <label for="avail-weekdays">Weekdays</label>
+      </div>
+      <div class="choice">
+        <input type="radio" id="avail-evenings" name="availability" value="evenings">
+        <label for="avail-evenings">Evenings</label>
+      </div>
+      <div class="choice">
+        <input type="radio" id="avail-weekends" name="availability" value="weekends">
+        <label for="avail-weekends">Weekends</label>
+      </div>
+      <div class="choice">
+        <input type="radio" id="avail-flexible" name="availability" value="flexible">
+        <label for="avail-flexible">I'm flexible</label>
+      </div>
+    </fieldset>
+
+    <div class="form-field">
+      <label for="vol-access">Accessibility needs or accommodations</label>
+      <textarea id="vol-access" name="accessibility" rows="3"
+                aria-describedby="vol-access-hint"></textarea>
+      <p class="form-hint" id="vol-access-hint">Optional. Tell us anything that would help you take part.</p>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sign Up</button>
+  </form>
+</section>
