@@ -890,6 +890,76 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+/* ========== Mobile Navigation ========== */
+/* The toggle button is hidden unless nav.js has run */
+.nav-toggle {
+  display: none;
+}
+
+.has-nav-toggle .nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Three line icon drawn with CSS: one line plus two shadows */
+.nav-toggle-icon {
+  width: 1.25rem;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+}
+
+/* Small screens with the toggle working: logo left, button right */
+.has-nav-toggle .site-header {
+  position: relative;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+/* Menu hidden until the button is pressed */
+.has-nav-toggle .nav-links {
+  display: none;
+}
+
+/* Open menu: a full width panel below the header.
+   The + selector finds the list right after an expanded button. */
+.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Each link fills the row: bigger tap targets on phones */
+.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links a {
+  display: block;
+  padding: 0.75rem 0;
+}
+
+.has-nav-toggle .nav-toggle[aria-expanded="true"] + .nav-links .btn {
+  margin-top: var(--space-xs);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
 /* ========== Larger Screens (768px and up) ========== */
 @media (min-width: 48rem) {
   .site-header {
@@ -921,5 +991,13 @@ a:hover {
 
   .contact-layout {
     grid-template-columns: 2fr 1fr;
+  }
+    /* Larger screens: no toggle, full menu always visible */
+  .has-nav-toggle .nav-toggle {
+    display: none;
+  }
+
+  .has-nav-toggle .nav-links {
+    display: flex;
   }
 }

@@ -3,7 +3,14 @@
   <a href="/" class="logo">Dana Okafor <span>for Mayor</span></a>
 
   <nav aria-label="Main">
-    <ul class="nav-links">
+    {#- Menu button for small screens. Hidden by CSS until nav.js runs,
+        so the full menu stays visible if JavaScript is unavailable. #}
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+      Menu
+    </button>
+
+    <ul class="nav-links" id="primary-nav">
       {%- for item in navigation %}
 
       {#- Exact match: this link is the current page #}
