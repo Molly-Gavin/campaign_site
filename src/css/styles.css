@@ -479,16 +479,17 @@ a:hover {
   margin: 0;
 }
 
-/* Temporary stand in until a real photo is added */
-.photo-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 5;
-  background-color: var(--color-border);
+/* Illustration fills the column, with rounded corners to match the cards */
+.bio-photo img {
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
+}
+
+.bio-photo figcaption {
+  margin-top: var(--space-xs);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
-  font-size: 1.25rem;
 }
 
 .quote-block {

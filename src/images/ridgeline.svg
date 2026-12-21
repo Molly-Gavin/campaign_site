@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Sky, same cream as the site's light background -->
+  <rect width="400" height="500" fill="#f7f5f0"/>
+
+  <!-- Sun, in the accent gold -->
+  <circle cx="285" cy="140" r="48" fill="#f2a541"/>
+
+  <!-- Far ridge, pale teal -->
+  <polygon points="0,320 80,230 150,285 240,180 330,270 400,225 400,500 0,500" fill="#a9cfcb"/>
+
+  <!-- Middle ridge, medium teal -->
+  <polygon points="0,370 100,275 190,345 290,255 400,335 400,500 0,500" fill="#3d8a86"/>
+
+  <!-- Front hill, the site's primary teal -->
+  <path d="M0,420 C90,370 200,395 280,380 C330,370 370,385 400,395 L400,500 L0,500 Z" fill="#0b5d5b"/>
+
+  <!-- Trail winding up the front hill -->
+  <path d="M120,500 C150,470 230,465 210,440 C195,420 250,410 300,390"
+        fill="none" stroke="#f7f5f0" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Pine trees, darkest teal -->
+  <g fill="#084543">
+    <polygon points="45,440 62,395 79,440"/>
+    <polygon points="75,450 90,412 105,450"/>
+    <polygon points="330,420 347,375 364,420"/>
+    <polygon points="358,428 371,395 384,428"/>
+  </g>
+</svg>
