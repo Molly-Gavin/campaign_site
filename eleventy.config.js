@@ -67,6 +67,11 @@ export default function (eleventyConfig) {
   // slice copies the items, so the original list is unchanged
   eleventyConfig.addFilter("limit", (items, n) => items.slice(0, n));
 
+    // ---------- Shortcodes ----------
+  // Current year for the footer copyright. The site rebuilds every
+  // morning, so this updates on its own on January 1.
+  eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
+  
   // ---------- Settings ----------
   // Must stay last: nothing after a return statement runs
   return {

@@ -444,6 +444,21 @@ a:hover {
   font-weight: 700;
 }
 
+/* Footer links: white on the dark footer (passes WCAG AA contrast) */
+.site-footer a {
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  color: var(--color-accent);
+}
+
+/* The default focus ring is dark, so on the dark footer it needs to be white */
+.site-footer :focus-visible {
+  outline-color: #fff;
+}
+
 
 /* ========== Page Banner (interior pages) ========== */
 .page-banner {

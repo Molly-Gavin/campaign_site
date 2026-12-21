@@ -1,6 +1,15 @@
-{# Site footer: funding disclosure and project disclaimer #}
+{# Site footer: funding disclosure, project disclaimer, and builder credit #}
 <footer class="site-footer">
   <p>Paid for by Friends of Dana Okafor.</p>
   <p class="disclaimer">This is a fictional campaign created as a web development project.</p>
-  <p>&copy; 2026 Molly Gavin</p>
+
+  {#- Credit links: who built the site, and where the code lives #}
+  <p class="credit">
+    Website design and development by
+    <a href="https://github.com/Molly-Gavin">Molly Gavin</a>.
+    <a href="https://github.com/Molly-Gavin/campaign_site">View the source code</a>.
+  </p>
+
+  {#- year is a shortcode defined in eleventy.config.js #}
+  <p>&copy; {% year %} Molly Gavin</p>
 </footer>
