@@ -1,32 +1,66 @@
 # Dana Okafor for Mayor
 
-A campaign website for a fictional candidate for mayor of North Ridgeway, built as a
-web development portfolio project.
+**Live site:** https://molly-gavin.github.io/campaign_site/
+
+![Home page of the Dana Okafor for Mayor website](docs/screenshot-home.png)
 
 > **Note:** Dana Okafor, North Ridgeway, and all people and organizations on this site
-> are fictional.
+> are fictional. This is a web design and development sample.
 
-## Built With
+## About This Project
 
-- [Eleventy (11ty)](https://www.11ty.dev/) v3, a static site generator
-- Nunjucks templates
-- HTML, CSS, and JavaScript
-- Markdown for news posts
+A complete campaign website for a fictional candidate for mayor. It has eight pages,
+including news, events, a volunteer signup, a contact form, and a demo donation page.
+I built it to show the kind of fast, accessible, easy to update site I can build for a
+small business, nonprofit, or local campaign.
+
+## Results
+
+Lighthouse scores for the live site (mobile):
+
+| Performance | Accessibility | Best Practices | SEO |
+|:-:|:-:|:-:|:-:|
+| 100 | 100 | 100 | 100 |
+
+Performance started at 85. I found that the mobile menu was causing the page to shift
+as it loaded, fixed it, and the score rose to 100.
 
 ## Features
 
-- Shared layout, header, and footer built once and reused on every page
-- Navigation generated from a data file, with the current page and section marked automatically
-- Content driven pages built from JSON data and Markdown files
-- Events automatically sorted into upcoming and past by date
-- Home page that shows the next event and latest news automatically
-- Accessible form validation with clear error messages for screen reader and keyboard users
-- Demo donation form with a live total (no real payments)
-- Mobile navigation menu that still works without JavaScript
-- Responsive, mobile first design
-- Accessibility: skip link, landmarks, visible focus states, labeled forms,
-  and color contrast checked against WCAG 2.2 AA
-- Custom 404 page
+- **Easy content updates:** news posts are plain Markdown files, and events live in one
+  data file. Adding a post or event updates the home page, the news page, and the
+  events page automatically.
+- **Events sort themselves:** upcoming and past events are sorted by date, and the site
+  rebuilds every morning, so past events move to the right list on their own.
+- **Accessible by design:** skip link, labeled forms with clear error messages, keyboard
+  friendly navigation, visible focus states, and color contrast checked against
+  WCAG 2.2 AA.
+- **Mobile menu** that works with a keyboard and screen readers, and still shows the
+  full menu if JavaScript fails to load.
+- **Link previews:** a custom image, title, and description appear when the site is
+  shared on social media or in a text.
+- **Demo donation form** with a live total. It never asks for card details.
+- **Automatic deployment:** every push to GitHub rebuilds and publishes the site.
+
+## Decisions
+
+- **A static site generator (Eleventy)** so the header, footer, and layouts are written
+  once and shared by every page.
+- **No web fonts.** Georgia and each device's system font load instantly and avoid text
+  shifting while a font downloads.
+- **Illustrations instead of a stock photo.** Dana is fictional, and using a real
+  person's photo as a political candidate would not be fair to that person.
+- **No card fields on the donation page.** A fake payment form could be mistaken for a
+  real one, so the page is clearly labeled as a demo.
+- **Fixing a failed deployment.** The first GitHub builds failed because the lock file
+  listed a Mac only package. I traced the error and removed the unused package.
+
+## Built With
+
+- [Eleventy (11ty)](https://www.11ty.dev/) v3 and Nunjucks templates
+- HTML, CSS, and JavaScript
+- Markdown for news posts
+- GitHub Actions and GitHub Pages for deployment
 
 ## Getting Started
 
@@ -41,29 +75,21 @@ npm run build   # build the site into the _site folder
 ## Project Structure
 
 ```
+.github/workflows/  # automatic build and deploy
+docs/               # README images
 src/
-├── _data/          # JSON data (navigation, issues, events)
+├── _data/          # site settings, navigation, issues, and events
 ├── _includes/
 │   ├── layouts/    # page layouts (base, post)
 │   └── partials/   # header and footer
 ├── css/            # stylesheet
+├── images/         # favicon, illustrations, link preview image
 ├── js/             # form validation, donation form, mobile menu
 ├── news/           # news posts in Markdown
 └── *.html          # site pages
 ```
 
-## Status
+## Possible Next Steps
 
-- [x] Home
-- [x] About
-- [x] Issues
-- [x] 404 page
-- [x] News
-- [x] Events
-- [x] Volunteer
-- [x] Contact
-- [x] Donate (demo only; no real payments)
-- [x] Form validation
-- [x] Mobile navigation menu
-- [ ] Home page: next event and latest news
-- [ ] Deploy to GitHub Pages
+- Connect the forms to a form service so submissions are delivered by email
+- Add automated tests with Playwright and axe
