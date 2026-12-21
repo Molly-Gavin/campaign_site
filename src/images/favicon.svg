@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Teal rounded square, same color as the site's primary color -->
+  <rect width="64" height="64" rx="12" fill="#0b5d5b"/>
+
+  <!-- Gold bar along the bottom, same color as the site's accent color -->
+  <rect x="12" y="50" width="40" height="5" rx="2.5" fill="#f2a541"/>
+
+  <!-- The letter D in the heading font, in white -->
+  <text x="32" y="44"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="40" font-weight="700"
+        fill="#ffffff" text-anchor="middle">D</text>
+</svg>
