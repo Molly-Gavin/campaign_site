@@ -289,8 +289,14 @@ a:hover {
 
 /* ========== Hero (home page) ========== */
 .hero {
-  padding: var(--space-xl) var(--space-md);
-  background-color: var(--color-bg-alt);
+  /* Extra bottom padding leaves room for the hills */
+  padding: var(--space-xl) var(--space-md) 8rem;
+
+  /* Decorative hills along the bottom edge.
+     The path is relative to this CSS file, so it works both
+     locally and in the /campaign_site/ folder on GitHub Pages. */
+  background: var(--color-bg-alt) url("../images/hero-hills.svg") bottom center / 100% 120px no-repeat;
+
   text-align: center;
 }
 

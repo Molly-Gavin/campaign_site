@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+  <!-- Far hills, palest teal -->
+  <path d="M0,120 C180,60 330,70 480,105 C640,140 760,40 930,55 C1100,70 1240,130 1440,85 L1440,200 L0,200 Z" fill="#d6e8e6"/>
+  <!-- Middle hills, light teal -->
+  <path d="M0,155 C200,110 360,120 540,145 C720,170 880,100 1060,110 C1240,120 1340,155 1440,140 L1440,200 L0,200 Z" fill="#a9cfcb"/>
+  <!-- Front hill, white so it blends into the next section -->
+  <path d="M0,185 C240,160 480,170 720,182 C960,194 1200,165 1440,178 L1440,200 L0,200 Z" fill="#ffffff"/>
+</svg>
