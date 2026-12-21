@@ -175,11 +175,16 @@ a:hover {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
+  /* Tighter spacing so the two lines on phones sit close together */
+  line-height: 1.1;
   color: var(--color-primary-dark);
   text-decoration: none;
 }
 
+/* "for Mayor": its own smaller line on phones (see media query for wider screens) */
 .logo span {
+  display: block;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--color-text-muted);
 }
@@ -1062,5 +1067,11 @@ a:hover {
 
   .contact-layout {
     grid-template-columns: 2fr 1fr;
+  }
+
+    /* Wider screens: logo back on one line */
+  .logo span {
+    display: inline;
+    font-size: inherit;
   }
 }
