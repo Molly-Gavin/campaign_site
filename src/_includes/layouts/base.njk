@@ -1,4 +1,10 @@
 {# Base layout: shared document structure for every page #}
+
+{#- Home page gets a fuller title; other pages show their own name first #}
+{%- set pageTitle = (site.name ~ " | North Ridgeway") if page.url == "/" else (title ~ " | " ~ site.name) %}
+
+{#- Full address of this page, used by search engines and link previews #}
+{%- set pageUrl = site.url ~ page.url %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,11 +15,28 @@
        and the header doesn't jump when nav.js loads (prevents layout shift) -->
   <script>document.documentElement.classList.add("has-nav-toggle");</script>
 
+  <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description }}">
-  <title>{{ title }} | Dana Okafor for Mayor</title>
+
+  <!-- Tells search engines the one official address for this page -->
+  <link rel="canonical" href="{{ pageUrl }}">
+
+  <!-- Link preview (Open Graph): what apps show when this page is shared.
+       These need full addresses starting with https. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:image" content="{{ site.url }}/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dana Okafor for Mayor, Care for Our Community, over teal hills">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Tab icon. SVG stays sharp at every size. -->
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="/css/styles.css">
 
   <!-- Shared script: validates any form marked data-validate -->
